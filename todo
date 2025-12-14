@@ -1,0 +1,77 @@
+1. faire les cruds de toutes les classes
+    save, getAll, getById, update, delete
+
+2. creer la fenetre d'accueil (AccueilFrame.java)
+    - titre : "Accueil Ping-Pong avec Echec"
+    - inputs pour : ( nbPiece ) entrer le nombre de piece par joueur
+                    ( nomPiece ) les noms des 2 joueurs 
+    - bouton "Generer les Joueurs" 
+        va dans JouerListener.java 
+                    creer le jeu (games)
+                        new GamesDAO().save(c, games) (idGagnant  = 0, au debut)
+                    creer les pieces en fonctions de nbPiece de chaque joueur
+                        delete from pieces 
+                        si 8 (4*2), on cree : 4pion, 1roi, 1reine, 2tour
+                        si 12 (6*2), on cree : 6pion, 1roi, 1reine, 2tour, 1chevalier, 1fou
+                        si 16 (8*2), on cree :  8pion, 1roi, 1reine, 2tour, 2chevalier, 2fou
+                    creer les 2 joueurs avec :
+                        leurs noms saisis dans le input
+                        prendre le idGame
+    (- bouton "JOUER")
+                    aller dans la fenetre "Aire du Jeu" (AireJeuFrame.java)
+
+3. creer la fenetre AireJeuFrame.java
+    - Charge les pieces creees (select * from pieces)
+    - Charge les joueurs (select * from players where idGame = idGame)
+
+4. creer un MainPanel.java
+    - A mettre sur le JFrame
+    - Calque principal
+    - Background du jeu
+
+5. creer un GridPanel.java
+    - Mettre les carreaux du plateau d'Echec
+    - Alterner les couleurs de gris et blanc (ou selon preference)
+
+6. creer un PieceDrawing.java
+    - Dessin des Pieces avec leurs coordonnes
+    - Dessiner leur vie juste a leurs dessus ( creer un rectangle avec un fond vert qui diminue en fonction de leur vie et le faire disparaitre apres 1s)
+    - Creer une fonction qui verifie la vie du piece, si c'est egal a 0 alors la piece disparait
+
+7. creer un BallDrawing.java
+    - Dessin du ball 
+    - Creer une fonction qui set la vitesse et l'angle ou va le ball 
+    - Creer une fonction qui fait l'animation du ball partant d'une position cliquee 
+        => donc ajouter un listener au MainPanel
+    - Creer une fonction qui verifie s'il ya une collision ou pas 
+        si oui -> diminuer la vie de la piece toucher
+        si non -> faire disparaitre le ball et passer le tour suivant a l'autre joueur
+
+        ** le ball rebondit vers le sens oppose si ca touche la bordure du terrain (jouer avec les cos et sin) 
+        ** le tour du joueur est termine si le ball touche le fond du terrain de l'adverse
+
+-----------------------
+
+        anaty classe ball misy 
+            focntion mihetsika
+            fonction  rebondir
+                rebondir x -> -x 
+                rebindir y -> ??
+
+            si le ballon touche le fond du terrain de l'adversaire, son tour sera aussi termine, passer le tour au joueur adverse
+            
+            focntion collisionEntrePieceBall
+                si il y a collision
+                                 -> piece.vie -1
+                                 -> passer le tour a l'autre joueur
+                                 
+            fonction setLocation(ball, joueur adverse)
+
+            focntion collisionAvecTerrain()
+                -> rebondir
+        classe Game
+            fonction mijery oe misyRoiMaty(joueur)
+                atsona anaty boucle infini
+                    si sans roi -> perdant
+
+            fonction manapaka jeu si roi mort
